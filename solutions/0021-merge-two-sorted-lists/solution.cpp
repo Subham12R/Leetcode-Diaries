@@ -10,22 +10,31 @@
  */
 class Solution {
 public:
-    ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
-        ListNode join;
-        ListNode* tail = &join;
-        while(list1 && list2){
-        if(list1->val < list2->val){
-            tail->next = list1;
-            list1 = list1->next;
-        }else{
-            tail->next = list2;
-            list2 = list2->next;
-        }
-        tail=tail->next;
-        }
-        if(list1)tail->next=list1;
-        else tail->next=list2;
+    // Basically 1->2->3 and 1->3->5  to 1->1->2->3->3->5
+    public:
+        ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
+            ListNode* dummy = new ListNode(0);
+            ListNode* curr = dummy;
 
-        return join.next;
-    }
+            while (list1 != nullptr || list2 != nullptr) {
+                if (list1 != nullptr && list2 != nullptr) {
+                    if (list1->val < list2->val) {
+                        curr->next = list1;
+                        list1 = list1->next;
+                    } else {
+                        curr->next = list2;
+                        list2 = list2->next;
+                    }
+                } else if (list1 != nullptr) {
+                    curr->next = list1;
+                    list1 = list1->next;
+                } else {
+                    curr->next = list2;
+                    list2 = list2->next;
+                }
+                curr = curr->next;
+            }
+
+            return dummy->next;
+        }
 };
