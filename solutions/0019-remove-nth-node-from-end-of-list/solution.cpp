@@ -10,23 +10,23 @@
  */
 class Solution {
 public:
-    ListNode* removeNthFromEnd(ListNode* head, int n) {
-        ListNode dummy(0, head);
-        ListNode* first = &dummy;
-        ListNode* second = &dummy;
+       ListNode* removeNthFromEnd(ListNode* head, int n) {
+        ListNode* slow = head;
+        ListNode* fast = head;
 
-        for(int i = 0; i<=n; i++) first = first->next;
-
-        while(first){
-            first = first->next;
-            second = second->next;
+        for (int i = 0; i < n; i++) {
+            fast = fast->next;
         }
+        if (fast == nullptr) {
+            return head->next;
+        }
+        while (fast->next != nullptr) {
+            slow = slow->next;
+            fast = fast->next;
+        }
+        slow->next = slow->next->next;
 
-        ListNode* toDelete = second->next;
-        second->next = toDelete->next;
-        delete toDelete;
-
-        return dummy.next;
-
+        
+        return head;
     }
 };
