@@ -10,29 +10,22 @@
  */
 class Solution {
 public:
-    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
-        ListNode dummy;
-        ListNode* curr = &dummy;
-        int carry = 0;
+   ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
+    ListNode* temp = new ListNode(0);
+    ListNode* curr = temp;
 
-        while(l1 || l2 || carry){
-            int sum = carry;
-
-            if(l1){
-                sum += l1->val;
-                l1 = l1->next;
-            }
-
-            if(l2){
-                sum += l2->val;
-                l2 = l2->next;
-            }
-
-            carry = sum / 10;
-
-            curr->next =new ListNode(sum % 10);
-            curr = curr->next;
-        }
-        return dummy.next;
+     int sum = 0;
+     int carry = 0;
+    while (l1 != nullptr || l2 != nullptr || carry != 0) {
+        int x = l1 != nullptr ? l1->val : 0;
+        int y = l2 != nullptr ? l2->val : 0;
+        sum = x + y + carry;
+        carry = sum / 10;
+        curr->next = new ListNode(sum % 10);
+        curr = curr->next;
+        l1 = l1 != nullptr ? l1->next : nullptr;
+        l2 = l2 != nullptr ? l2->next : nullptr;
     }
+    return temp->next;
+}
 };
