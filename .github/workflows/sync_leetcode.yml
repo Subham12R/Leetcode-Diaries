@@ -1,0 +1,23 @@
+name: Sync LeetCode
+
+on:
+  workflow_dispatch:          # run it by hand from the Actions tab
+  schedule:
+    - cron: "30 18 * * *"     # daily 18:30 UTC = 00:00 IST. Change as you like.
+
+permissions:
+  contents: write             # lets the job push the synced solutions
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: LeetCode Sync
+        uses: joshcai/leetcode-sync@v1.7
+        with:
+          github-token: ${{ github.token }}
+          leetcode-csrf-token: ${{ secrets.LEETCODE_CSRF_TOKEN }}
+          leetcode-session: ${{ secrets.LEETCODE_SESSION }}
+          destination-folder: solutions
+          verbose: true
+          commit-header: "[LeetCode Sync]"
